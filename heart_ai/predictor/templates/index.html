@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heart Disease Predictor</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #34495e;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #3498db;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        .results {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8fbff;
+            border-radius: 8px;
+            border-left: 5px solid #3498db;
+        }
+
+        .prediction {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+
+        .explanation {
+            margin-top: 15px;
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 6px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2> Heart Disease Prediction</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for f in features %}
+            <label>{{ f }}</label>
+            <input name="{{ f }}" required>
+        {% endfor %}
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if result %}
+    <div class="results">
+        <h3>Prediction Results</h3>
+
+        <p class="prediction">
+            <strong>Logistic Regression:</strong> {{result.logistic}}
+        </p>
+
+        <p class="prediction">
+            <strong>Random Forest:</strong> {{result.random_forest}}
+        </p>
+
+        <p class="prediction">
+            <strong>EBM:</strong> {{result.ebm}}
+        </p>
+
+        <h3> LLM Explanation</h3>
+        <div class="explanation">
+            {{ explanation }}
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
